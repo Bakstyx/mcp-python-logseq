@@ -9,7 +9,7 @@ from fastmcp import FastMCP
 LOGSEQ_DIR = Path(os.environ.get("LOGSEQ_DIR", "~/logseq-graph")).expanduser()
 CACHE_TTL = int(os.environ.get("CACHE_TTL", 300))  # seconds, default 5 min
 
-mcp = FastMCP(name="Logseq Knowledge Base")
+mcp = FastMCP(name="Logseq-Knowledge-Base")
 
 # ─── Index ────────────────────────────────────────────────────────────────────
 
@@ -230,3 +230,7 @@ def refresh_index() -> str:
     index.refresh(force=True)
     index.invalidate_result_cache()
     return f"Index refreshed. {len(index._index)} pages loaded."
+
+
+if __name__ == "__main__":
+    mcp.run(transport="stdio")
